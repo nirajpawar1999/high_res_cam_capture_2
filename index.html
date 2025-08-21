@@ -166,13 +166,13 @@
 </head>
 <body>
     <header>
-        <h1>Hi-Res Camera Capture — native-like quality with portrait support</h1>
+        <h1>Hi-Res Camera Capture ï¿½ native-like quality with portrait support</h1>
     </header>
     <main>
         <!-- Left controls -->
         <section class="card" id="controls">
             <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-                <div class="pill">HTTPS on mobile • Allow camera</div>
+                <div class="pill">HTTPS on mobile ï¿½ Allow camera</div>
                 <div id="status" class="pill">idle</div>
             </div>
 
@@ -263,9 +263,9 @@
             </div>
 
             <div style="margin-top:10px;" id="info">
-                <div class="kv"><span>Selected device:</span> <span class="mono" id="devLabel">—</span></div>
-                <div class="kv"><span>Actual video settings:</span> <span class="mono" id="settings">—</span></div>
-                <div class="kv"><span>Live FPS (camera):</span> <span class="mono" id="liveFps">—</span></div>
+                <div class="kv"><span>Selected device:</span> <span class="mono" id="devLabel">ï¿½</span></div>
+                <div class="kv"><span>Actual video settings:</span> <span class="mono" id="settings">ï¿½</span></div>
+                <div class="kv"><span>Live FPS (camera):</span> <span class="mono" id="liveFps">ï¿½</span></div>
             </div>
         </section>
 
@@ -278,7 +278,7 @@
         </section>
     </main>
     <footer>
-        Notes: Width×Height are literal pixel targets. Choose <span class="mono">Orientation = Portrait</span> to request tall sizes (e.g., 2160×3840 or 2160×4860 if supported). This page selects MP4 on Safari and WebM elsewhere, records in 1s chunks, and revokes URLs to reduce memory spikes.
+        Notes: Widthï¿½Height are literal pixel targets. Choose <span class="mono">Orientation = Portrait</span> to request tall sizes (e.g., 2160ï¿½3840 or 2160ï¿½4860 if supported). This page selects MP4 on Safari and WebM elsewhere, records in 1s chunks, and revokes URLs to reduce memory spikes.
     </footer>
 
     <script>
@@ -404,7 +404,7 @@
 
         async function startStream() {
         stopStream();
-        logStatus('requesting permission…');
+        logStatus('requesting permissionï¿½');
 
         const base = buildBaseConstraints();
         const want4k = $("try4k").value === '1';
@@ -479,8 +479,8 @@
         s.frameRate ? `${s.frameRate.toFixed ? s.frameRate.toFixed(1) : s.frameRate} fps` : null,
         s.facingMode ? `facing ${s.facingMode}` : null,
         s.zoom != null ? `zoom ${s.zoom}` : null,
-        ].filter(Boolean).join(' · ');
-        $("settings").textContent = list || '—';
+        ].filter(Boolean).join(' ï¿½ ');
+        $("settings").textContent = list || 'ï¿½';
         setTimeout(updateSettingsUI, 1000);
         }
 
@@ -750,7 +750,7 @@
         // stop safely
         try { recorder.stop(); } catch {}
         $("rec").textContent = 'Start recording';
-        logStatus('stopping recording…');
+        logStatus('stopping recordingï¿½');
         return;
         }
         // (Re)set buffer
@@ -790,7 +790,7 @@
         // start with 1s timeslices to reduce memory spikes
         try { recorder.start(1000); } catch { recorder.start(); }
         $("rec").textContent = 'Stop recording';
-        logStatus('recording…');
+        logStatus('recordingï¿½');
         }
 
         // ===== Event wiring =====
@@ -830,7 +830,7 @@
         (async () => {
         if (!navigator.mediaDevices?.getUserMedia) {
         alert('getUserMedia not supported in this browser');
-        return;
+        return;e
         }
         try { await enumerateCameras(); } catch {}
         })();
